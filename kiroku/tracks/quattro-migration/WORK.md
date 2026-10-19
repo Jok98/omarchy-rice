@@ -36,10 +36,9 @@ Outcome: Clone utente jok.bar attivo con tre isole arrotondate, cattura su eDP-1
 ### Task: Pubblicazione su main
 
 Status: done
-Outcome: Pubblicati 37 file di configurazione, script, test e documentazione tecnica su Jok98/omarchy-rice main tramite connettore GitHub, commit cb796e127ad0beced2fa00968562c3453ea397ca. Tree e parent verificati, aggiornamento senza force, HEAD e origin/main locali allineati; file di lavoro preservati. Kiroku resta locale dopo rifiuto automatico del tree completo; chiesta scelta esplicita sulla pubblicazione di note e database nel repository pubblico. I controlli desktop residui non fanno parte di questa pubblicazione.
+Outcome: Pubblicati 37 file di configurazione, script, test e documentazione tecnica su Jok98/omarchy-rice main tramite connettore GitHub, commit cb796e127ad0beced2fa00968562c3453ea397ca. Tree e parent verificati, aggiornamento senza force, HEAD e origin/main locali allineati; file di lavoro preservati. Kiroku fu escluso dal primo commit dopo rifiuto automatico del tree completo; la successiva inclusione autorizzata e verificata è descritta nel task dedicato. I controlli desktop residui non fanno parte di questa pubblicazione.
 
 ### Task: Verifica e pubblicazione Kiroku
 
-Status: ongoing
-Completion: Tutte le note e il database controllati per dati sensibili, indice rigenerato dai Markdown verificati e inclusione su main tramite connettore GitHub, con tree remoto verificato e repo locale allineata.
-Scope: L'utente autorizza esplicitamente anche Kiroku nel repository pubblico. Sono ammessi solo note di progetto curate e indice derivato; escludere archivi, profili di rete, credenziali, database Codex e dati browser.
+Status: done
+Outcome: Inclusi su main i 17 Markdown e l'indice SQLite nel commit 7018edf9b269ab74d11ba50f82d449e96cfbbe2e tramite connettore GitHub, con autorizzazione esplicita dell'utente. Revisione completa, quattro percorsi personali normalizzati, tutte le 12 tabelle/celle testuali controllate, fonti e FTS corrispondenti ai Markdown, integrità valida e zero pagine libere residue. Nessuna credenziale, token, chiave privata, email o identificativo di rete rilevato. Tree e parent remoti verificati, HEAD/origin-main locali allineati e working tree pulito prima di questo checkpoint finale; nessun dato applicativo o archivio incluso.

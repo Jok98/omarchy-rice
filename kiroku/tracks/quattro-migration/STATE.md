@@ -45,7 +45,7 @@ Evidenze: resume-exit-code 0, preboot-verification.json con preboot_checks_passe
 
 - Autorizzazione esplicita ricevuta per pubblicare note e database, con controllo dei dati sensibili. Revisione completa delle 17 note: nessuna credenziale, chiave privata, token, email o identificativo di rete rilevato; quattro riferimenti al percorso della home personale convertiti in ~ per renderli portabili.
 - Verificate tutte le 12 tabelle del database e oltre 1300 celle testuali: i contenuti indicizzati sono ricostruibili dai 17 Markdown, le fonti e gli hash coincidono, estratti e FTS non contengono dati aggiuntivi. integrity_check=ok, zero pagine libere residue e nessun sidecar o file estraneo. Nessuna credenziale o identificativo personale rilevato dopo la normalizzazione dei percorsi. Il pacchetto comprende soltanto 17 note curate e l'indice rigenerato; nessun profilo Wi-Fi, archivio, database Codex o dato browser.
-- Inclusione pubblica in corso; resta da verificare l'esito remoto. I controlli desktop residui di M-04 non sono riaperti da questa pubblicazione.
+- Inclusione pubblica completata nel commit 7018edf9b269ab74d11ba50f82d449e96cfbbe2e, parent cb796e127ad0beced2fa00968562c3453ea397ca e tree ed3d41607777bfb92cd98975f295a25711ca3776 verificati sul remoto. HEAD/origin-main locali allineati e working tree pulito prima del checkpoint finale; tutte le operazioni remote eseguite tramite connettore GitHub. Questo checkpoint aggiorna solo il resoconto e l'indice, ricontrollati prima della pubblicazione. I controlli desktop residui di M-04 non sono riaperti.
 
 ## Rete e avvio
 
