@@ -1,0 +1,2 @@
+-- Personal applications started with the session.
+-- The legacy file has no extra applications.

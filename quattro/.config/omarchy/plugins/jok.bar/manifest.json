@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "jok.bar",
+  "name": "Rice Islands",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Three rounded islands using the Omarchy 4.0.5 bar engine",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.bar"
+  }
+}

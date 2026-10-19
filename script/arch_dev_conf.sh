@@ -5,7 +5,7 @@ set -o pipefail
 # =======================
 # Config toggles
 # =======================
-: "${SKIP_UPGRADE:=0}"                 # 1 = skip full upgrade
+: "${SKIP_UPGRADE:=0}"                 # 1 = skip upgrade and database refresh
 : "${SDK_JAVA_ID:=21.0.8-zulu}"       # Java 21 (Zulu LTS). Change vendor/version if you prefer.
 
 installed_components=()
@@ -31,20 +31,18 @@ need_cmd bash
 # =======================
 # Package db sync/upgrade
 # =======================
-if [ "${SKIP_UPGRADE}" = "1" ]; then
-  log "🔄 Refresh pacman db (no full upgrade)..."
-  if sudo pacman -Sy --noconfirm; then
-    installed_components+=("pacman -Sy")
+# shellcheck source=lib/system_update.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/system_update.sh"
+log "🔄 Checking the supported system upgrade path..."
+if rice_update_system; then
+  if [[ ${SKIP_UPGRADE} == 1 ]]; then
+    skipped_components+=("System upgrade")
   else
-    failed_components+=("pacman -Sy")
+    installed_components+=("System upgrade")
   fi
 else
-  log "🔄 Full system upgrade (pacman -Syu)..."
-  if sudo pacman -Syu --noconfirm; then
-    installed_components+=("pacman -Syu")
-  else
-    failed_components+=("pacman -Syu")
-  fi
+  log "❌ System upgrade failed; stopping before installing development packages."
+  exit 1
 fi
 
 # Idempotent pacman install helper

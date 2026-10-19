@@ -1,0 +1,10 @@
+# Match the legacy bar font size and height using supported shell settings.
+[font]
+base-size = 12
+
+[bar]
+size-horizontal = 26
+scale-with-font = false
+
+[spacing]
+scale-with-font = false
