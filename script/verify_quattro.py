@@ -142,15 +142,19 @@ def main():
         for key in ("HYPRLAND_INSTANCE_SIGNATURE", "WAYLAND_DISPLAY", "DISPLAY", "DBUS_SESSION_BUS_ADDRESS"):
             env.pop(key, None)
         profiles = {"default": "monitors.conf", "narch": "monitors_narch.conf", "narch_2m": "monitors_narch_2m.conf", "two_monitors": "monitors_2m.conf", "office": "monitors_ow.conf"}
-        for profile, legacy_file in profiles.items():
-            captured = run(["lua", str(ROOT / "tests/inspect_monitors.lua"), str(home / f".config/hypr/monitor_profiles/{profile}.lua")])
-            if [row.split("\t") for row in captured.splitlines()] != legacy_monitors(legacy_file):
-                raise RuntimeError(f"Monitor rule regression in {profile}")
+        profile_directory = home / ".config/hypr/monitor_profiles"
+        for profile in sorted(set(profiles) | {path.stem for path in profile_directory.glob("*.lua")}):
+            profile_path = profile_directory / f"{profile}.lua"
+            if profile in profiles:
+                captured = run(["lua", str(ROOT / "tests/inspect_monitors.lua"), str(profile_path)])
+                if [row.split("\t") for row in captured.splitlines()] != legacy_monitors(profiles[profile]):
+                    raise RuntimeError(f"Monitor rule regression in {profile}")
             (home / ".config/hypr/monitors.lua").write_text(f'require("hypr.monitor_profiles.{profile}")\n')
             output = run(["Hyprland", "--verify-config", "--config", str(home / ".config/hypr/hyprland.lua")], env=env)
             if "config ok" not in output.lower():
                 raise RuntimeError(f"Hyprland did not confirm profile {profile}:\n{output}")
-            print(f"Monitor rule parity and Hyprland parser, profile {profile}: passed", flush=True)
+            checks = "Monitor rule parity and Hyprland parser" if profile in profiles else "Hyprland parser"
+            print(f"{checks}, profile {profile}: passed", flush=True)
     run(["git", "--no-optional-locks", "-C", str(ROOT), "diff", "--check"])
     print("Quattro preparation checks passed; live runtime remains unqualified.")
 

@@ -15,6 +15,33 @@ La barra Quattro riprende le tre isole arrotondate della configurazione legacy,
 con moduli e pallini preservati. Il clone utente e le indicazioni per aggiornarlo
 sono in [Rice Islands](quattro/.config/omarchy/plugins/jok.bar/README.md).
 
+## Schermi attuali
+
+Il profilo selezionato è [lg_wim_laptop](quattro/.config/hypr/monitor_profiles/lg_wim_laptop.lua).
+LG è sopra WIMAXIT, con il portatile a destra di entrambi. Tutti usano scala 1.
+I cinque profili precedenti sono conservati.
+
+| Schermo | Configurazione | Workspace | Shortcut con Super |
+| --- | --- | --- | --- |
+| LG, principale (`DP-1`) | 3440×1440 a 60,02 Hz | 1–5 | Q, W, Spazio, E, R |
+| WIMAXIT (`HDMI-A-1`) | 1920×1080 a 60 Hz | 6–8 | A, S, D |
+| Portatile (`eDP-1`) | 1920×1080 a 59,98 Hz | 9–10 | Z, X |
+
+Gli shortcut già presenti in [bindings.lua](quattro/.config/hypr/bindings.lua)
+sono preservati; aggiungere Shift sposta la finestra al workspace corrispondente.
+Il profilo riconosce LG e WIMAXIT per modello, così le associazioni workspace
+seguono gli schermi quando si scambiano le porte. Il collegamento USB-C→HDMI di
+LG restituisce estensioni EDID duplicate: il profilo usa il timing nativo a
+60,02 Hz letto dall'EDID integro sulla porta HDMI e verificato sulla USB-C.
+Il 2026-10-24 le tre risoluzioni native e i workspace persistenti 5+3+2 sono
+confermati anche nel driver. Il fallback WIMAXIT a 1024×768 era causato
+dall’allocazione DDB Intel con i framebuffer CCS: il profilo seleziona
+`bitdepth = 10` su LG e portatile per usare buffer XR30 senza CCS; WIM resta XR24.
+Quattro reload, due riattivazioni software di WIM e un minuto di osservazione
+sono passati senza errori DRM. Il dato di Hyprland va sempre confrontato con
+DRM/sysfs: in precedenza riferiva Full HD anche con l’uscita spenta. Boot e
+scollegamento fisico successivi non sono stati provati.
+
 ## Applicare le configurazioni
 
 L'esecuzione senza opzioni mostra soltanto l'anteprima. La generazione è rilevata dalla versione Omarchy installata.

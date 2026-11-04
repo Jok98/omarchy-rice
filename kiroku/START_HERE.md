@@ -8,9 +8,10 @@
 - Migrazioni concluse, porting applicato con backup e verifiche preboot superate.
 - Fix del riferimento Git e backup completati; aggiornamento dei pacchetti ufficiali eseguito dal migratore.
 - Porting Quattro nel track [quattro-migration](tracks/quattro-migration/START_HERE.md).
+- Richieste monitor e blocco manuale concluse localmente; prove e limiti nello stato del track.
 
 ## Prossima azione
-- M-04 in_progress: proseguire la qualificazione della nuova sessione dal track; Super+Alt+Spazio è ripristinato. Non ripetere migrazioni o riavvio.
+- Attendere istruzioni dopo la correzione del lock e la prova reale di blocco/sblocco con password del 2026-10-24. M-04 resta in_progress per workflow e sospensione/ripresa; non ripetere upgrade o riavvio. Dettagli nel [track](tracks/quattro-migration/STATE.md).
 
 ## Vincoli
 - Preservare shortcut, profili monitor e modifiche locali dell'utente.

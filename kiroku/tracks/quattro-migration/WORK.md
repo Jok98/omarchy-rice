@@ -20,8 +20,21 @@ Outcome: Snapshot root n. 10 e home read-only, archivio utente e boot verificati
 
 Status: ongoing
 Completion: Aggiornamento nel percorso ufficiale, migrazione Quattro, porting applicato e qualificazione runtime/boot con limiti espliciti.
-Scope: Rifiniture approvate già concluse. La nuova istruzione autorizza il ripristino visivo della barra a tre isole; mantenere pallini, moduli e interazioni. Tailscale ed etichette workspace restano esclusi, Apri progetto rinviato.
-Notes: Riavvio sul kernel linux-omarchy 7.2.8-9 verificato, NetworkManager e Wi-Fi wlp2s0 attivi. Ripristinato Super+Alt+Spazio; 58 combinazioni e cinque profili validi. Rifiniture approvate e ripristino delle tre isole conclusi, con fonte allineata. Restano workflow/lock-suspend e adattamento del vecchio check-runtime.py al formato Lua e al nome dell'interfaccia. AUR escluso; Docker mantiene la nuova policy con sudo.
+Scope: Rifiniture, barra a tre isole, assetto LG/WIMAXIT/portatile e lock manuale conclusi nei task dedicati. Restano workflow e sospensione/ripresa, da avviare su nuova istruzione. Tailscale ed etichette workspace restano esclusi, Apri progetto rinviato.
+Notes: Riavvio sul kernel linux-omarchy 7.2.8-9 verificato, NetworkManager e Wi-Fi wlp2s0 attivi. Ripristinato Super+Alt+Spazio; 58 combinazioni e cinque profili validi. Rifiniture approvate e ripristino delle tre isole conclusi, con fonte allineata. Assetto monitor e blocco manuale con password conclusi nei task dedicati. Restano workflow, sospensione/ripresa e adattamento del vecchio check-runtime.py al formato Lua e al nome dell'interfaccia. AUR escluso; Docker mantiene la nuova policy con sudo.
+
+### Task: Ripristino del blocco schermo
+
+Status: done
+Completion: Soddisfatta: file PAM leggibile dalla shell, blocco sicuro confermato dal compositor e sblocco reale con password riuscito, senza modificare configurazioni personali.
+Outcome: Il 2026-10-24 corretto il solo permesso di /etc/pam.d/omarchy-lock-password da 600 a 644, proprietario e contenuto ufficiale preservati. Causa: umask privato del wrapper di migrazione ereditato dall'helper root che crea PAM senza modo esplicito. Shell riavviata, passwordPam=true, lock sicuro e autenticazione PAM riuscita verificati; sblocco confermato dall'utente. 56 file protetti, 236 binding, finestre, monitor/workspace e barre preservati; configerrors vuoto. Prove private in STATE.md, nessun commit/push. Sospensione/ripresa non provata.
+
+### Task: Assetto LG/WIMAXIT/portatile 5+3+2
+
+Status: done
+Completion: Soddisfatta: due esterni realmente attivi alla risoluzione corretta, LG sopra WIM e portatile a destra; workspace persistenti 1-5/6-8/9-10 sui monitor fisici corretti, shortcut e finestre preservati, parser/runtime validi, backup verificato. Segnale e framebuffer confermati nel driver, oltre al dato di Hyprland.
+Scope: Profilo selezionato nella repo e nella home, cinque profili legacy conservati. Fix finale limitato al formato buffer di LG/portatile, nessuna GUI monitor o pubblicazione remota.
+Outcome: Concluso localmente il 2026-10-24. Causa del fallback: allocazione DDB Intel con framebuffer CCS, rifiuto 242/211. XR30 su LG e portatile mantiene LG 3440x1440/60,019 Hz, WIM 1920x1080/60 e portatile 1080p/59,977 realmente attivi; la sola modifica al portatile non superava la riattivazione WIM. Quattro reload, due riattivazioni software WIM, un minuto senza errori DRM, GETFB2/modificatori, geometria e workspace 5+3+2 verificati. Cambiato un solo file, altri 56 protetti, 236 binding, quattro finestre e barra preservati. Parser dei sei profili e parità dei 58 shortcut superati; backup, restore dry-run e catena di rollback verificati. Log diagnostici tornati a 0, nessuna modifica persistente a kernel/driver, nessun commit/push. Boot e hotplug fisico successivi non qualificati; prove e backup in STATE.md.
 
 ### Task: Rifiniture desktop approvate
 
