@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -164,21 +165,87 @@ def restore(home, backup, apply):
     print(f"{'Restored' if apply else 'Would restore'} {len(pending)} files")
 
 
+SERVER_RULE = "etc/udev/rules.d/90-omarchy-rice-server.rules"
+SERVER_FILES = (
+    "etc/systemd/sleep.conf.d/90-omarchy-rice-server.conf",
+    "etc/systemd/logind.conf.d/90-omarchy-rice-server.conf",
+    SERVER_RULE,
+)
+
+
+def reload_server(inputs):
+    subprocess.run(["systemctl", "reload", "systemd-logind.service"], check=True)
+    subprocess.run(["udevadm", "control", "--reload"], check=True)
+    for device in inputs.glob("input[0-9]*"):
+        try:
+            if (device / "name").read_text().strip() != "Wireless hotkeys":
+                continue
+            if (device / "phys").read_text().strip() != "HPQ6001/input0":
+                continue
+        except FileNotFoundError:
+            continue  # An unrelated input device may disappear during discovery.
+        subprocess.run(["udevadm", "trigger", "--settle", "--action=change", device], check=True)
+        if (device / "inhibited").read_text().strip() != "1":
+            raise ValueError(f"Airplane mode key still enabled: {device}")
+
+
+def apply_server(root, apply):
+    """Keep /etc separate from home backups. Never replace local overrides."""
+    pending = []
+    for rel in SERVER_FILES:
+        source = safe_path(REPO, rel)
+        dest = safe_path(root, rel)
+        if source.is_symlink() or not source.is_file():
+            raise ValueError(f"Expected a regular source file: {source}")
+        data = source.read_bytes()
+        if lexists(dest):
+            if dest.is_symlink() or not dest.is_file() or dest.read_bytes() != data:
+                raise ValueError(f"Conflicting server configuration: {dest}")
+            print(f"OK {dest}")
+        else:
+            print(f"INSTALL {dest}")
+            pending.append((dest, data))
+
+    if not apply:
+        print(f"Would install {len(pending)} files")
+        return 0
+    live = root == Path("/")
+    if live:
+        if os.geteuid() != 0:
+            raise ValueError("Run sudo ./script/apply_conf.sh --only server --apply")
+        subprocess.run(["udevadm", "verify", REPO / SERVER_RULE], check=True)
+    for dest, data in pending:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as output:
+            output.write(data)
+            os.fchmod(output.fileno(), 0o644)
+    print(f"Installed {len(pending)} files")
+
+    # Also reload on a retry after an interrupted installation.
+    if live:
+        reload_server(Path("/sys/class/input"))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=("auto", "legacy", "quattro"), default="auto")
-    parser.add_argument("--home", type=Path, default=Path.home())
+    parser.add_argument("--home", type=Path)
     parser.add_argument("--backup-dir", type=Path)
     parser.add_argument("--restore", type=Path, help="Restore a backup created by this script")
     parser.add_argument(
-        "--only", choices=tuple(CONFIG_GROUPS), action="append",
-        help="Limit copying to a configuration group; repeat to combine groups",
+        "--only", choices=(*CONFIG_GROUPS, "server"), action="append",
+        help="Combine desktop groups or use server alone for the system overrides in /etc",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="Write files; default is a dry run")
     mode.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
-    home = args.home.expanduser().resolve()
+    if args.only and "server" in args.only:
+        if args.only != ["server"] or args.home or args.backup_dir or args.restore:
+            parser.error("--only server is separate from desktop groups, home and backup options")
+        return apply_server(Path("/"), args.apply)
+    home = (args.home or Path.home()).expanduser().resolve()
     if args.restore:
         if args.only:
             raise ValueError("--only cannot be combined with --restore; restore the selected backup as a whole")
@@ -246,6 +313,6 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, OSError, KeyError, TypeError) as error:
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)

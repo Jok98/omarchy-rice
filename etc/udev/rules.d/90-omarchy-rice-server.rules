@@ -1,0 +1,2 @@
+# Ignore only the dedicated HP airplane mode button. Leave both radios alone.
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="input[0-9]*", ATTR{name}=="Wireless hotkeys", ATTR{phys}=="HPQ6001/input0", ATTR{inhibited}="1"

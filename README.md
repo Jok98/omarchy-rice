@@ -42,6 +42,33 @@ sono passati senza errori DRM. Il dato di Hyprland va sempre confrontato con
 DRM/sysfs: in precedenza riferiva Full HD anche con l’uscita spenta. Boot e
 scollegamento fisico successivi non sono stati provati.
 
+## Server attivo a schermo spento
+
+Il gruppo `server` è facoltativo e separato dai dotfile. Per reinstallarlo su
+Omarchy 4, controlla l'anteprima e poi applica le regole di sistema.
+
+```bash
+./script/apply_conf.sh --only server
+sudo ./script/apply_conf.sh --only server --apply
+```
+
+- [sleep.conf.d](etc/systemd/sleep.conf.d/90-omarchy-rice-server.conf) disabilita
+  sospensione e ibernazione, incluse le modalità combinate.
+- [logind.conf.d](etc/systemd/logind.conf.d/90-omarchy-rice-server.conf) ignora
+  inattività, tasti di sospensione e chiusura del coperchio anche a batteria.
+- La [regola udev](etc/udev/rules.d/90-omarchy-rice-server.rules) inibisce solo il
+  pulsante modalità aereo HP identificato da `Wireless hotkeys` e `HPQ6001/input0`.
+
+Restano invariati blocco con password, spegnimento dei display e arresto manuale.
+Il PC consuma energia anche a coperchio chiuso. L'applicazione normale dei dotfile
+esclude questo gruppo. Usalo da solo, senza opzioni per la home o i backup.
+
+Lo script installa solo i tre file indicati sotto `/etc`. Salta i file identici
+e si ferma prima di scrivere se trova contenuti diversi o collegamenti simbolici.
+Ricarica logind e udev e applica la regola al pulsante HP se presente, senza
+riavviare la rete. Per annullare, rimuovi solo gli override aggiunti dopo averne
+verificato il contenuto. Le impostazioni precedenti torneranno al successivo avvio.
+
 ## Applicare le configurazioni
 
 L'esecuzione senza opzioni mostra soltanto l'anteprima. La generazione è rilevata dalla versione Omarchy installata.
